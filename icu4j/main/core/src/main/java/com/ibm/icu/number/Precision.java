@@ -346,6 +346,13 @@ public abstract class Precision {
      * @stable ICU 69
      */
     public Precision trailingZeroDisplay(TrailingZeroDisplay trailingZeroDisplay) {
+        // In Precision, trailingZeroDisplay is null by default, which behaves identically
+        // to AUTO (see setResolvedMinFraction). Treat null and AUTO as equivalent to
+        // avoid unnecessary cloning when AUTO is requested on a default Precision.
+        if (this.trailingZeroDisplay == trailingZeroDisplay
+                || (this.trailingZeroDisplay == null && trailingZeroDisplay == TrailingZeroDisplay.AUTO)) {
+            return this;
+        }
         Precision result = this.createCopy();
         result.trailingZeroDisplay = trailingZeroDisplay;
         return result;
